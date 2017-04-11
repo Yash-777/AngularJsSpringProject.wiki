@@ -30,12 +30,17 @@ AngularJS application: « [Protractor](http://www.protractortest.org/#/) is an e
 │       └── login.html
 └─── lib
 ```
+[Bootstrap](https://docs.angularjs.org/guide/bootstrap) AngularJS application:
+* Integrating the AngularJS using `<script src="angular.js"></script>` element while HTML loading.
+1) Choose: `angular-[version].js` for a human-readable file, suitable for development and debugging.
+2) Choose: `angular-[version].min.js` for a compressed and obfuscated file, suitable for use in production.
+* Place ng-app to the root of your application, typically on the <html> tag if you want AngularJS to auto-bootstrap your application.
 
 > Note: Wrap Angular components in an Immediately Invoked Function Expression (IIFE).
 ```javascript
 /* You can make the dependency of the "user directives like ['ngRoute', 'confirmPassword.js']" to the page Model. */
 (function (angular) {
-	var loginRouteProvider = angular.module('loginModule', ['ngRoute']);
+	var loginRouteProvider = angular.module('loginModule', ['ngRoute']); // Module Loading & Dependencies
 	loginRouteProvider.constant('USERCONSTANTS', (function() {
 		return {
 			FIRSTNAME: 'Yashwanth',
@@ -45,7 +50,7 @@ AngularJS application: « [Protractor](http://www.protractortest.org/#/) is an e
 	loginRouteProvider.config( function($routeProvider) {
 		$routeProvider
 		.when('/login', {
-		templateUrl : '/login.html',
+		templateUrl : '/login.html', //to load the template from the specified URL, asynchronously.
 		controller  : 'loginController'
 		})
 		.when('/forgotPassword', {
@@ -58,14 +63,25 @@ AngularJS application: « [Protractor](http://www.protractortest.org/#/) is an e
 ```
 #### [Modules]()
 
-create the module and naming it as 'loginModule'
-```
-var myModule = angular.module('loginModule', []);
-```
- 
-we are accessing an already created module
-```
-var myModule = angular.module('loginModule');
+**Creation versus Retrieval**
+Beware that using `angular.module('myModule', [])` will create the module myModule and overwrite any existing module named `myModule`.
+Use `angular.module('myModule')` to retrieve an existing module.
+
+```javascript
+var myModule = angular.module('myModule', []);
+
+// add some directives and services
+myModule.service('myService', ...);
+myModule.directive('myDirective', ...);
+
+// overwrites both myService and myDirective by creating a new module
+var myModule = angular.module('myModule', []);
+
+// we are accessing an already created module
+var myModule = angular.module('myModule');
+
+// throws an error because myOtherModule has yet to be defined
+var myModule = angular.module('myOtherModule');
 ```
 
 we can pass|inject the required parameters in 2 ways `var loginModule = angular.module('loginModule');`
@@ -73,7 +89,7 @@ we can pass|inject the required parameters in 2 ways `var loginModule = angular.
 2) Predefined Object « loginController.$inject - ['$scope', '$window'];
 -----
 
-#### [Directives](https://docs.angularjs.org/guide/directive) 
+#### [Directives](https://docs.angularjs.org/guide/directive) « One of the most common use cases for directives is to create reusable components.
 
 At a high level, directives are markers on a DOM element (such as an attribute, element name, comment or CSS class)
 that tell [AngularJS's HTML compiler](https://docs.angularjs.org/guide/compiler)
@@ -84,10 +100,33 @@ or even to transform the DOM element and its children.
 Compiler « Compiler is an AngularJS service which traverses the DOM looking for attributes.
 The compilation process happens in two phases.
 
-* Compile: traverse the DOM and collect all of the directives. The result is a linking function.
-* Link: combine the directives with a scope and produce a live view. 
-Any changes in the scope model are reflected in the view, and any user interactions with the view are reflected in the scope model.
- This makes the scope model the single source of truth.
+* Compile: traverse the DOM and collect all of the directives. The result is a linking function. [_How directives are compiled_](https://docs.angularjs.org/guide/compiler#how-directives-are-compiled) and its [life-cycle](https://docs.angularjs.org/api/ng/service/$compile#life-cycle-hooks).
+* [**`Link`**](https://docs.angularjs.org/api/ng/service/$compile#-link-): _Directives often have a link function. A link function allows the directive to register listeners to the specific cloned DOM element instance as well as to copy content into the DOM from the scope._
+```javascript
+function link(scope, iElement, iAttrs, controller, transcludeFn) { ... }
+
+// combine the directives with a scope and produce a live view
+link: function($scope, $element, $attrs, ngModelCtrl) {
+ 
+    $element.on('blur change keydown', function( evt ) {
+        $scope.$evalAsync(function($scope) {
+            // Any user interactions with the view are reflected in the scope model
+            // update the $scope.elementModel with the element's value
+            var pwd = $scope.elementModel = $element.val();
+            
+            // Any changes in the scope model are reflected in the view
+            ngModelCtrl.$setValidity('myController', pwd.length > 8);
+        });
+    });
+}
+```
+
+
+The solution is to break the compilation process into two phases:
+
+the compile phase where all of the directives are identified and sorted by [priority](https://docs.angularjs.org/api/ng/service/$compile#-priority-), and a linking phase where any work which "links" a specific instance of the scope and the specific instance of an <HTML Element> is performed.
+
+> Note: Link means setting up listeners on the DOM and setting up $watch on the Scope to keep the two in sync.
 
 **_Register a [new directive](https://docs.angularjs.org/api/ng/provider/$compileProvider#directive) with the compiler._**
 ```javascript
@@ -141,11 +180,11 @@ angular.module('docsSimpleDirective', [])
 </div>
 ```
 
-> The restrict option is typically set to:
-* 'A' - only matches attribute name
-* 'E' - only matches element name
-* 'C' - only matches class name
-* 'M' - only matches comment
+> The restrict option: String of subset of EACM which restricts the directive to a specific directive declaration style. If omitted, the defaults (elements and attributes) are used.
+* E - Element name (default): `<my-directive></my-directive>`
+* A - Attribute (default): `<div my-directive="exp"></div>`
+* C - Class: `<div class="my-directive: exp;"></div>`
+* M - Comment: `<!-- directive: my-directive exp -->`
 
 > These restrictions can all be combined as needed:
 * 'AEC' - matches either attribute or element or class name
@@ -182,7 +221,3 @@ app.controller('MainCtrl', function () {
 ```
 
 -----
-
-we can pass|inject the required parameters in 2 ways
-* 1) .controller('loginController', ['$scope','$window', loginControllerFun]);
-* 2) Predefined Object « loginController.$inject - ['$scope', '$window'];
