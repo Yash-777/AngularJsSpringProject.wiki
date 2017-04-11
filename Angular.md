@@ -1,0 +1,188 @@
+AngularJS application: « [Protractor](http://www.protractortest.org/#/) is an end-to-end test framework for Angular and AngularJS applications.
+
+#### Directory structure 
+« Since a large AngularJS application has many components it's best to structure it in a [directory hierarchy](https://github.com/mgechev/angularjs-style-guide#directory-structure). 
+```
+.
+├── app
+│   ├── app.js « This file should contain route definitions, configuration and/or manual bootstrap (if required).
+│   ├── controllers
+│   │   ├── home
+│   │   │   ├── FirstCtrl.js
+│   │   │   └── SecondCtrl.js
+│   │   └── about
+│   │       └── ThirdCtrl.js
+│   ├── directives
+│   │   ├── home
+│   │   |   └── confirmPassword.js
+│   │   |   └── passwordStrength.js
+│   │   └── about
+│   │   │   └── directive1.js
+│   │   │   └── user-profile.directive.js
+│   ├── filters
+│   │   ├── pagination.js
+│   │   └── wordCount.js
+│   ├── services
+│   |   ├── CommonService.js
+│   |   └── accountDetailsService.js
+│   └── views
+│       ├── user-profile.html
+│       └── login.html
+└─── lib
+```
+
+> Note: Wrap Angular components in an Immediately Invoked Function Expression (IIFE).
+```javascript
+/* You can make the dependency of the "user directives like ['ngRoute', 'confirmPassword.js']" to the page Model. */
+(function (angular) {
+	var loginRouteProvider = angular.module('loginModule', ['ngRoute']);
+	loginRouteProvider.constant('USERCONSTANTS', (function() {
+		return {
+			FIRSTNAME: 'Yashwanth',
+			LASTNAME: 'M'
+		}
+	})());
+	loginRouteProvider.config( function($routeProvider) {
+		$routeProvider
+		.when('/login', {
+		templateUrl : '/login.html',
+		controller  : 'loginController'
+		})
+		.when('/forgotPassword', {
+		templateUrl : '/forgotPassword.html',
+		controller  : 'forgotPasswordController'
+		})
+		.otherwise({ redirectTo: '/login' });
+	});
+})(window.angular);
+```
+#### [Modules]()
+
+create the module and naming it as 'loginModule'
+```
+var myModule = angular.module('loginModule', []);
+```
+ 
+we are accessing an already created module
+```
+var myModule = angular.module('loginModule');
+```
+
+we can pass|inject the required parameters in 2 ways `var loginModule = angular.module('loginModule');`
+1) loginModule.controller('loginController', ['$scope','$window', loginControllerFun]);
+2) Predefined Object « loginController.$inject - ['$scope', '$window'];
+-----
+
+#### [Directives](https://docs.angularjs.org/guide/directive) 
+
+At a high level, directives are markers on a DOM element (such as an attribute, element name, comment or CSS class)
+that tell [AngularJS's HTML compiler](https://docs.angularjs.org/guide/compiler)
+ ([$compile](https://docs.angularjs.org/api/ng/service/$compile))
+  to attach a specified behavior to that DOM element (e.g. via [event listeners|handler](https://github.com/angular/angular.js/blob/10644432ca9d5da69ce790a8d9e691640f333711/src/ng/directive/ngEventDirs.js)),
+or even to transform the DOM element and its children.
+
+Compiler « Compiler is an AngularJS service which traverses the DOM looking for attributes.
+The compilation process happens in two phases.
+
+* Compile: traverse the DOM and collect all of the directives. The result is a linking function.
+* Link: combine the directives with a scope and produce a live view. 
+Any changes in the scope model are reflected in the view, and any user interactions with the view are reflected in the scope model.
+ This makes the scope model the single source of truth.
+
+**_Register a [new directive](https://docs.angularjs.org/api/ng/provider/$compileProvider#directive) with the compiler._**
+```javascript
+directive(directiveName, directiveFactoryFunction);
+```
+
+#### Normalization « `<input data-ng-model="foo">`
+
+AngularJS normalizes an element's tag and attribute name to determine which elements match which directives.
+We typically refer to directives by their case-sensitive camelCase normalized name (e.g. ngModel). 
+However, since HTML is case-insensitive, we refer to directives in the DOM by lower-case forms, 
+typically using dash-delimited attributes on DOM elements (e.g. ng-model).
+
+> NOTE: The most commonly used directive for manipulating the DOM is [ngRepeatDirective](https://github.com/angular/angular.js/blob/10644432ca9d5da69ce790a8d9e691640f333711/src/ng/directive/ngRepeat.js)
+The `ngRepeat` directive instantiates a template once per item from a collection. Each template
+ instance gets its own scope, where the given loop variable is set to the current collection item,
+ and `$index` is set to the item index or key. ng-repeat clone DOM elements once for each item in a collection.
+ **_Having a compile and link phase improves performance since the cloned template only needs to be compiled once_**,
+ and then linked once for each clone instance.
+
+
+A Custom Directive: Create custom directives to separate the logic into a reusable directive. which can be used over different model's by adding the functionality to that model.
+
+* First of all register a directive, you use the module.directive API. module.directive takes the normalized directive name followed by a factory function. This factory function should return an object with the different options to tell $compile how the directive should behave when matched.
+_The factory function is invoked only once when the compiler matches the directive for the first time. You can perform any initialization work here. The function is invoked using $injector.invoke which makes it injectable just like a controller._
+
+```javascript
+angular.module('docsSimpleDirective', [])
+.controller('Controller', ['$scope', function($scope) {
+  $scope.customer = {
+    name: 'Naomi',
+    address: '1600 Amphitheatre'
+  };
+}])
+.directive('myCustomer', function() {
+  return {
+    restrict: 'A',
+    require: 'ngModel',
+    scope: {
+        data: "=myCustomer"
+    },
+    template: 'Name: {{customer.name}} Address: {{customer.address}}'
+    // templateUrl: 'my-customer.html'
+  };
+});
+```
+**NOTE:** _These =attr attributes in the scope option of directives are normalized just like directive names. To bind to the attribute in `<div bind-to-this="thing">`, you'd specify a binding of `=bindToThis`._
+```html
+<div ng-controller="Controller">
+  <div data-my-customer="BindValue" ></div>
+</div>
+```
+
+> The restrict option is typically set to:
+* 'A' - only matches attribute name
+* 'E' - only matches element name
+* 'C' - only matches class name
+* 'M' - only matches comment
+
+> These restrictions can all be combined as needed:
+* 'AEC' - matches either attribute or element or class name
+
+> Best Practice: Prefer using directives via tag name and attributes over comment and class names. Doing so generally makes it easier to determine what directives a given element matches.
+
+**Examples:** Create a Directive that [**_Manipulates the DOM by updating the current time_**](https://docs.angularjs.org/guide/directive#creating-a-directive-that-manipulates-the-dom), `scope: { 'close': '&onClose' }` use &attr in the scope option when you want your directive to expose an API for binding to behaviors. [dragHTMLElementEventListener](https://docs.angularjs.org/guide/directive#creating-a-directive-that-adds-event-listeners) directive that reacts to events on its elements.
+
+-----
+#### Controllers & Services
+
+> « Digging more into angular [controller as Syntax](https://toddmotto.com/digging-into-angulars-controller-as-syntax/)
+```javascript
+// we declare as usual, just using the `this` Object instead of `$scope`
+app.controller('MainCtrl', function () {
+  this.title = 'Some title';
+  // $scope.title = 'Some title';
+});
+```
+```html
+<!-- Nested scopes -->
+<div ng-controller="MainCtrl as main">
+  {{ main.title }}
+  <div ng-controller="AnotherCtrl as another">
+    {{ another.title }}
+    <div ng-controller="YetAnotherCtrl as yet">
+      {{ yet.title }}
+      Parent title [AnotherCtrl]: {{ $parent.title }}
+      Parent title [AnotherCtrl]: {{ another.title }}
+      Parent parent title: {{ $parent.$parent.title }}
+    </div>
+  </div>
+</div>
+```
+
+-----
+
+we can pass|inject the required parameters in 2 ways
+* 1) .controller('loginController', ['$scope','$window', loginControllerFun]);
+* 2) Predefined Object « loginController.$inject - ['$scope', '$window'];
