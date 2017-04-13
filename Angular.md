@@ -1,7 +1,10 @@
 AngularJS application: « [Protractor](http://www.protractortest.org/#/) is an end-to-end test framework for Angular and AngularJS applications.
 
 #### Directory structure 
-« Since a large AngularJS application has many components it's best to structure it in a [directory hierarchy](https://github.com/mgechev/angularjs-style-guide#directory-structure). 
+« Since a large AngularJS application has many components it's best to structure it in a [directory hierarchy](https://github.com/mgechev/angularjs-style-guide#directory-structure).
+
+_organizing our codebase in a way that makes it easy (both for us and other developers on our team) to navigate through the code and quickly locate the pieces that are relevant to a specific feature or section of the application._
+
 ```
 .
 ├── app
