@@ -40,6 +40,32 @@ _organizing our codebase in a way that makes it easy (both for us and other deve
 * Place ng-app to the root of your application, typically on the <html> tag if you want AngularJS to auto-bootstrap your application.
 
 > Note: Wrap Angular components in an Immediately Invoked Function Expression (IIFE).
+
+AngularJS initializes automatically upon 
+* DOMContentLoaded event or 
+* when the angular.js script is evaluated if at that time `document.readyState` is set to 'complete'.
+
+At this point AngularJS looks for the `ngApp` directive which designates your application root. If the `ngApp` directive is found then AngularJS will:
+> * load the module associated with the directive.
+> * create the application injector
+> * compile the DOM treating the ngApp directive as the root of the compilation. This allows you to tell it to treat only a portion of the DOM as an AngularJS application.
+> 
+> ![](https://docs.angularjs.org/img/guide/concepts-startup.png)
+
+As a best practice, consider adding an ng-strict-di directive on the same element as ng-app:
+```html
+<!doctype html>
+<html ng-app="loginModule" ng-strict-di>
+  <body>
+    I can add: {{ 1+2 }}.
+    <div ng-controller="MyController">
+       Hello {{greetMe}}!
+    </div>
+    <script src="angular.js"></script>
+  </body>
+</html>
+```
+
 ```javascript
 /* You can make the dependency of the "user directives like ['ngRoute', 'confirmPassword.js']" to the page Model. */
 (function (angular) {
@@ -62,6 +88,9 @@ _organizing our codebase in a way that makes it easy (both for us and other deve
 		})
 		.otherwise({ redirectTo: '/login' });
 	});
+        loginRouteProvider.controller('MyController', ['$scope', function ($scope) {
+           $scope.greetMe = 'World';
+        }])
 })(window.angular);
 ```
 #### [Modules]()
