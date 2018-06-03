@@ -1,0 +1,1 @@
+Angular is the blanket term used to refer to Angular 2, Angular 4 and all other versions that come after AngularJS. Both Angular 2 and 4 are open-source, TypeScript-based front-end web application platforms. Angular 4 is the latest version of Angular
