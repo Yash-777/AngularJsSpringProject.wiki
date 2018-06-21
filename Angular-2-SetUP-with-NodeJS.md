@@ -16,7 +16,7 @@ AngularJS 2 « The code samples are written using TypeScript. Most Angular code 
 
 > Responsive Single Page Application
 
-<img height="500" width="1400" src="https://i.ytimg.com/vi/8k290ykbkBw/maxresdefault.jpg">
+[Image](https://medium.mybridge.co/top-10-angular-2-articles-for-the-past-month-v-june-37bb96b667a3) <img height="500" src="https://cdn-images-1.medium.com/max/1600/1*EnPWC_GnPfFcoiUYvLlDTw.jpeg">
 
 #### [Node.js®](https://nodejs.org/en/) is a JavaScript runtime built on Chrome's V8 JavaScript engine.
 
