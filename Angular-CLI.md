@@ -13,7 +13,9 @@ The Angular CLI installs the necessary npm packages, creates the project files, 
  ...this is hidden, collapsable content...
 </details>
 
-##### Angular Version History
+##### Why [skipped Angular 3](https://medium.com/@angularminds/comparison-between-angular-1-vs-angular-2-vs-angular-4-62fe79c379e3)
+
+To prevent conflict of the router package version, the Angular team decided to skip the version 3 go straight for Angular v4. In this way again, all the core packages are aligned which will be easier to maintain and help avoid confusion in the future.
 
 Angular Libraries
 
