@@ -111,6 +111,24 @@ If you were starting with a package 3.9.2, this is how you would specify the ran
 | Minor releases | caret (^) | 3 or 3.x or ^3.9.2 | 3.*.* |
 | Major releases | | * or x | *.*.* |
 
+#### _**[WIKI](https://en.wikipedia.org/wiki/Angular_(application_platform)) Google pledged to do twice-a-year upgrades. Major version will be released every six months because of Semantic Versioning.**_
+
+##### Version 2.0.0
+
+Angular 2.0 was announced at the ng-Europe conference 22-23. October 2014. The drastic changes in the 2.0 version created considerable controversy among developers. On April 30, 2015, the Angular developers announced that Angular 2 moved from Alpha to Developer Preview. Angular 2 moved to Beta in December 2015, and the first release candidate was published in May 2016. The final version was released on September 14, 2016.
+
+##### Version 4.0.0
+
+On 13 December 2016 Angular 4 was announced, skipping 3 to avoid a confusion due to the misalignment of the router package's version which was already distributed as v3.3.0. The final version was released on March 23, 2017. Angular 4 is backward compatible with Angular 2.
+<br />
+Angular version 4.3 is a minor release, meaning that it contains no breaking changes and that it is a drop-in replacement for 4.x.x.
+
+Features in version 4.3
+
+ * Introducing HttpClient, a smaller, easier to use, and more powerful library for making HTTP Requests.
+ * New router life cycle events for Guards and Resolvers. Four new events: GuardsCheckStart, GuardsCheckEnd, ResolveStart, ResolveEnd join the existing set of life cycle event such as NavigationStart.
+ * Conditionally disable animations.
+
 ---
 
 [Updating Angular CLI](https://github.com/angular/angular-cli/blob/master/packages/angular/cli/README.md#updating-angular-cli)
