@@ -15,6 +15,9 @@ Angular is a platform and framework for building client applications in HTML and
 <img src="https://angular.io/generated/images/guide/architecture/module.png" width="240" height="150">
 <img src="https://angular.io/generated/images/guide/architecture/compilation-context.png" height="150">
 
+```node
+D:\AngularProjects\Version2>ng new MyFirstApp --routing
+```
 
 _**Angular apps** are modular and Angular has its own modularity system called `NgModules`. Every **Angular app** has at least one `NgModule class`, the `root module`, which is conventionally named `AppModule` and resides in a file named **`app.module.ts`**. You launch your app by bootstrapping the root NgModule. An NgModule describes how the application parts fit together which are basic building blocks of an Angular application._
 <br />
@@ -143,7 +146,99 @@ The selector property tells Angular to display the component inside a custom <my
   </body>
 ```
 
+##### [Feature Modules](https://angular.io/guide/feature-modules)
+Feature modules are NgModules for the purpose of organizing code.
+
+```node
+D:\AngularProjects\Version2\MyFirstApp>ng generate module users
+installing module
+  create src\app\users\users.module.ts
+  WARNING Module is generated but not provided, it must be provided to be used
+
+D:\AngularProjects\Version2\MyFirstApp>ng generate component users/users
+installing component
+  create src\app\users\users\users.component.css
+  create src\app\users\users\users.component.html
+  create src\app\users\users\users.component.spec.ts
+  create src\app\users\users\users.component.ts
+  update src\app\users\users.module.ts
+
+D:\AngularProjects\Version2\MyFirstApp>ng generate component users/user
+installing component
+  create src\app\users\user\user.component.css
+  create src\app\users\user\user.component.html
+  create src\app\users\user\user.component.spec.ts
+  create src\app\users\user\user.component.ts
+  update src\app\users\users.module.ts
+```
+
 ##### [Lazy Loading Feature Modules](https://angular.io/guide/lazy-loading-ngmodules)
+
+```node
+D:\AngularProjects\Version2\MyFirstApp>ng generate module customers --routing
+installing module
+  create src\app\customers\customers-routing.module.ts
+  create src\app\customers\customers.module.ts
+  WARNING Module is generated but not provided, it must be provided to be used
+
+D:\AngularProjects\Version2\MyFirstApp>ng generate component customers/customer-list
+installing component
+  create src\app\customers\customer-list\customer-list.component.css
+  create src\app\customers\customer-list\customer-list.component.html
+  create src\app\customers\customer-list\customer-list.component.spec.ts
+  create src\app\customers\customer-list\customer-list.component.ts
+  update src\app\customers\customers.module.ts
+```
+> My Observations
+ * Feature Modules are **_created with out any routing_**, from the `*.module.ts` _export_ the **components**. So, that it can accessed in other Modules if it _import_ that `*.module`.
+ * Lazy Loading Feature Modules are **_created with routing_**, these are routed as loadChildren as modeule.
+ `app/LazyFeatur_Modules/moduleName.module#ModuleClassName`
+```javascript
+const routes: Routes = [
+  {
+    path: 'users',
+    children: [
+      { path: '', component: UsersComponent },
+      { path: ':id', component: UserComponent, outlet: 'user-id' }
+    ]
+  },
+  { path: 'customers', loadChildren: 'app/customers/customers.module#CustomersModule' },
+  { path: '', redirectTo: '', pathMatch: 'full' }
+];
+```
+`src/app/app.component.html`
+```html
+<h1>
+  {{title}}
+</h1>
+
+<div>
+  <button routerLink="">Home</button>
+  <button routerLink="/customers">Customers</button>
+  <button routerLink="/users">Users</button>
+  <button routerLink="/users/:id">User</button>
+  <div>
+    <router-outlet></router-outlet>
+  </div>
+</div>
+```
+
+Last complication : if you lazy-load a module, which is now easy with Angular CLI.
+
+```javascript
+const routes: Routes = [
+  { path: 'admin', loadChildren: './admin/admin.module#AdminModule' }
+];
+```
+
+As it will be a different bundle and module, loaded only on demand by default, it’s not included in the global scope your app.
+<br />
+For components, it doesn’t change anything: you need to import again the CommonModule and other modules of components, like in any submodule.
+
+For services, there is a difference:
+
+ * you’ll still have access to services already provided in the app (like HttpClient and your own services),
+ * but the services provided in your lazy-loaded module will only be available in this lazy-loaded module, not everywhere in your app.
 
 ```cmd
 ng new customer-app --routing
@@ -175,19 +270,8 @@ export class AppComponent {
   title = 'Lazy loading feature modules';
 }
 ```
-`src/app/app.component.html`
-```html
-<h1>
-  {{title}}
-</h1>
-
-<button routerLink="/customers">Customers</button>
-<button routerLink="/orders">Orders</button>
-<button routerLink="">Home</button>
-
-<router-outlet></router-outlet>
-```
-
+`src/app/app.component.html` see above for this file content.
+<br />
 `src/index.html`
 ```html
 <body>
@@ -204,6 +288,14 @@ _**When you create a component, it is associated directly with a single view, ca
 > The hierarchical structure of views is a key factor in the way Angular detects and responds to changes in the DOM and app data.
 
 Exception Plunker [`tsconfig.json`](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html) « TypeScript [Warning] transpiling to CommonJS, consider setting module: ["system" in typescriptOptions](https://embed.plnkr.co/?show=preview&show=app%2Fapp.component.ts) to transpile directly to System.register format, Its solution over [Stack](https://stackoverflow.com/a/42392398/5081877).
+
+----
+
+[Introduction to services and dependency injection](https://angular.io/guide/architecture-services)
+
+| Service | [Dependency injection](https://v2.angular.io/docs/ts/latest/guide/dependency-injection.html) | services and dependency injection |
+| :--: | :--: | :--: |
+| <img src="https://angular.io/generated/images/guide/architecture/service.png" width="161" height="100"> | <img src="https://angular.io/generated/images/guide/architecture/dependency-injection.png" width="200" height="100"> |  <img src="https://angular.io/generated/images/guide/architecture/injector-injects.png" width="400" height="200"> |
 
 ----
 
