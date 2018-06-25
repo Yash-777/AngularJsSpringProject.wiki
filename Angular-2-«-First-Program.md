@@ -1,5 +1,11 @@
 NPM « The Package Manager is used for dependency management, so that you no longer have to manually download and manage your scripts.
 
+[Visual Studio](https://code.visualstudio.com/) | Marketplace extension for importiong packages
+ * [Auto Import](https://marketplace.visualstudio.com/items?itemName=steoates.autoimport)
+ * [TypeScript Hero](https://marketplace.visualstudio.com/items?itemName=rbbit.typescript-hero)
+
+----
+
 #### [Generating and serving an Angular project via a development server](https://github.com/angular/angular-cli/blob/master/packages/angular/cli/README.md#generating-and-serving-an-angular-project-via-a-development-server)
 ```node
 ng new PROJECT-NAME
@@ -71,7 +77,9 @@ installing component
   create src\app\customers\customer-list\customer-list.component.spec.ts
   create src\app\customers\customer-list\customer-list.component.ts
   update src\app\customers\customers.module.ts
-
+```
+To Start applicaiton
+```cmd
 D:\AngularProjects\Version2\MyFirstApp>ng serve
 ** NG Live Development Server is listening on localhost:4200, open your browser on http://localhost:4200 **
 Hash: 3ae4403f12d6f715fb31
@@ -82,7 +90,6 @@ chunk    {2} styles.bundle.js, styles.bundle.js.map (styles) 10.5 kB {4} [initia
 chunk    {3} vendor.bundle.js, vendor.bundle.js.map (vendor) 2.53 MB [initial] [rendered]
 chunk    {4} inline.bundle.js, inline.bundle.js.map (inline) 0 bytes [entry] [rendered]
 webpack: Compiled successfully.
-
 ```
 Change the routing and html file to get display `customers.module` in `app.module`.
 
@@ -135,4 +142,16 @@ const routes: Routes = [
 ];
 ```
 
+
 ---
+
+ERROR Error: Uncaught (in promise): Error: Cannot match any routes. URL Segment: 'users/:id'
+```
+//component.html
+<router-outlet name='user-id'></router-outlet>
+// routing
+children: [
+  { path: '', component: UsersComponent },
+  { path: ':id', component: UserComponent, outlet: 'user-id' }
+]
+```
