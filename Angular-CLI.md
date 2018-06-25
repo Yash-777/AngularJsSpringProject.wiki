@@ -1,3 +1,51 @@
+### [Use the CLI tool to quickly build Angular applications](https://v2.angular.io/docs/ts/latest/cli-quickstart.html).
+
+Good tools make application development quicker and easier to maintain than if you did everything by hand.
+<br />
+_The Angular CLI is a command line interface tool that can create a project, add files, and perform a variety of ongoing development tasks such as testing, bundling, and deployment._
+
+An Angular CLI project is the foundation for both quick experiments and enterprise solutions.
+
+#### [Generating and serving an Angular project via a development server](https://github.com/angular/angular-cli/blob/master/packages/angular/cli/README.md#generating-and-serving-an-angular-project-via-a-development-server)
+```node
+ng new PROJECT-NAME
+cd PROJECT-NAME
+ng serve
+```
+Navigate to http://localhost:4200/. The app will automatically reload if you change any of the source files.
+
+You can configure the default HTTP host and port used by the development server with two command-line options :
+```node
+ng serve --host 0.0.0.0 --port 4201
+```
+
+#### Generating Components, Directives, Pipes and Services
+
+You can use the `ng generate` (or just `ng g`) command to generate Angular components:
+<br />
+_**You can find all possible blueprints in the table below:**_
+
+| Scaffold | Usage |
+| :-- | :-- |
+| Component | `ng g component my-new-component` |
+| Directive | `ng g directive my-new-directive` |
+| Pipe | `ng g pipe my-new-pipe` |
+| Service | `ng g service my-new-service` |
+| Class | `ng g class my-new-class` |
+| Guard | `ng g guard my-new-guard` |
+| Interface | `ng g interface my-new-interface` |
+| Enum | `ng g enum my-new-enum` |
+| Module | `ng g module my-module` |
+
+angular-cli will add reference to components, directives and pipes automatically in the `app.module.ts`. If you need to add this references to another custom module, follow this steps:
+
+ 1. `ng g module new-module` to create a new module
+ 2. call `ng g component new-module/new-component`
+
+This should add the new component, directive or pipe reference to the new-module you've created.
+
+----
+
 #### [Angular CLI](https://cli.angular.io/) <sup>[QuickStart](https://angular.io/guide/quickstart)</sup>
 
 A command line interface for Angular. The Angular CLI is a tool to initialize, develop, scaffold and maintain Angular applications
