@@ -3,6 +3,9 @@ NPM « The Package Manager is used for dependency management, so that you no lon
 [Visual Studio](https://code.visualstudio.com/) | Marketplace extension for importiong packages
  * [Auto Import](https://marketplace.visualstudio.com/items?itemName=steoates.autoimport)
  * [TypeScript Hero](https://marketplace.visualstudio.com/items?itemName=rbbit.typescript-hero)
+ * [Auto generate implemented methods stubs](https://stackoverflow.com/a/42782615/5081877)
+    <br/>
+    _UPDATE: VS Code now supports this functionality out of the box. Just add the interface, the compiler will highlight the controller with red, right click on the light bulb on the left and click implement interface._
 
 ----
 
