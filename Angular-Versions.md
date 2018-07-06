@@ -1,0 +1,2 @@
+#### NGX Cookie Service ([NPM](https://www.npmjs.com/package/ngx-cookie-service), [GitHub](https://github.com/7leads/ngx-cookie-service))
+An (AOT ready) Angular (4+) service for cookies. Originally based on the ng2-cookies library.
