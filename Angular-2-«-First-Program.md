@@ -7,6 +7,18 @@ NPM « The Package Manager is used for dependency management, so that you no lon
     <br/>
     _UPDATE: VS Code now supports this functionality out of the box. Just add the interface, the compiler will highlight the controller with red, right click on the light bulb on the left and click implement interface._
 
+Keyboard Shortcuts
+
+| Command | Keybinding | When |
+| :-- | :--: | :-- |
+| Delete Line | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> | editor.action.textInputFocus |
+| Insert Line Above | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd> | editor.action.editorTextFocus|
+| Reopen Closed Editor | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> | workbench.action |
+| Cursor Selection of Text | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Arrow Left,Right,UP,Down</kbd> | editor.action.textInputFocus |
+| Duplicate(Copy) Line Up, Down | <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Arrow UP, Down</kbd> | editor.action.textInputFocus |
+| Move Line | <kbd>Alt</kbd>+<kbd>Arrow UP, Down</kbd> | editor.action.textInputFocus |
+| Copy FilePath | <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> | !editorFocus |
+
 ----
 
 #### [Generating and serving an Angular project via a development server](https://github.com/angular/angular-cli/blob/master/packages/angular/cli/README.md#generating-and-serving-an-angular-project-via-a-development-server)
