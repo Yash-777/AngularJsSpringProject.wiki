@@ -2,6 +2,7 @@
 
 _Pipes allow us to change data inside of a template; i.e. filtering, ordering, formatting dates, numbers, currencies, etc. A quick example is you can transfer a string to lowercase by applying a simple filter in the template code._
 
+<img src="https://lh3.googleusercontent.com/proxy/_noYV3VsCb90jn19W1CEEHNdGnshj4SNGCBMpYoUhvl8PQiAuQDKCDRXPMltXhprITyUlDwmyp9ZO0naX-YO5sz2g35x3fpj2yVoP-5zfA=w530-h303-p" width="530" height="303">
 
 ---
 
@@ -11,12 +12,54 @@ You can chain pipes together in potentially useful combinations.
 
 Pipes are chaining, so you can use multiple combination of pipes. Example:
 
-
-
 ```
 The chained hero's birthday is {{ birthday  | date            | uppercase}}
 The chained hero's birthday is {{  birthday | date:'fullDate' | uppercase}}
 
+{{ cars | slice:0:2 | json }}
+```
+
+---
+
+#### Making Pipes Available
+
+`Add to @Component` « The typical way to make a pipe available to your Angular component is to import the pipe's class, and then include it in the @Component decorator's pipes list:
+
+```javascript
+import 'package:angular/angular.dart';
+
+@Component(selector: 'my-app',
+    templateUrl: 'app_component.html',
+    pipes: const [CurrencyPipe]
+)
+class AppComponent {
+
+  AppComponent();
+}
+```
+
+`Add to @NgModule` « If you add to module then it is available to all the component's of that module.
+
+```javascript
+@NgModule({
+  declarations: [
+    AppComponent,
+    TotoalCommnonComponents,
+    ViewdelayDirective,
+    HighlightElementDirective,
+    ReverseStrPipe,
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+
+    UsersModule,
+    LogIntoAppModule
+  ],
+  providers: [ AuthGuardService ],
+  bootstrap: [AppComponent]
+})
+export class AppModule { }
 ```
 
 ----
