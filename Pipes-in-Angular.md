@@ -9,10 +9,14 @@ _Pipes allow us to change data inside of a template; i.e. filtering, ordering, f
 
 You can chain pipes together in potentially useful combinations.
 
+Pipes are chaining, so you can use multiple combination of pipes. Example:
+
+
 
 ```
 The chained hero's birthday is {{ birthday  | date            | uppercase}}
 The chained hero's birthday is {{  birthday | date:'fullDate' | uppercase}}
+
 ```
 
 ----
