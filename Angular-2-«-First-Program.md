@@ -18,6 +18,9 @@ Keyboard Shortcuts
 | Duplicate(Copy) Line Up, Down | <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Arrow UP, Down</kbd> | editor.action.textInputFocus |
 | Move Line | <kbd>Alt</kbd>+<kbd>Arrow UP, Down</kbd> | editor.action.textInputFocus |
 | Copy FilePath | <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> | !editorFocus |
+| Replace | <kbd>Ctrl</kbd>+<kbd>H</kbd> | -- |
+| Replace in Files<sup>Files to be included, excluded</sup> | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd> | -- |
+
 
 ----
 
