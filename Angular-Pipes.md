@@ -23,21 +23,6 @@ The chained hero's birthday is {{  birthday | date:'fullDate' | uppercase}}
 
 #### Making Pipes Available
 
-`Add to @Component` « The typical way to make a pipe available to your Angular component is to import the pipe's class, and then include it in the @Component decorator's pipes list:
-
-```javascript
-import 'package:angular/angular.dart';
-
-@Component(selector: 'my-app',
-    templateUrl: 'app_component.html',
-    pipes: const [CurrencyPipe]
-)
-class AppComponent {
-
-  AppComponent();
-}
-```
-
 `Add to @NgModule` « If you add to module then it is available to all the component's of that module.
 
 ```javascript
