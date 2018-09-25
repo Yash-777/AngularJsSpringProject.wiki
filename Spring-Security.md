@@ -6,3 +6,9 @@ _Spring Security provides comprehensive security services for Java EE-based ente
 org.springframework.web.filter [`Class DelegatingFilterProxy`](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/web/filter/DelegatingFilterProxy.html)
 
 
+----
+
+https://www.baeldung.com/spring-mvc-tutorial
+https://codeburst.io/node-js-rest-api-facebook-login-121114ee04d8
+https://docs.spring.io/spring-security/site/docs/3.2.3.RELEASE/reference/htmlsingle/#release-numbering
+https://jwt.io/introduction/
