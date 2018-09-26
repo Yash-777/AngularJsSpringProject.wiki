@@ -2,12 +2,14 @@
 
 _Angular 2 is not an upgrade of Angular 1 but it is completely rewritten. Angular 2 uses TypeScript which is a superset of JavaScript (It doesn't mean only TypeScript but dart also). Angular 1.x was not built with mobile support in mind, where Angular 2 is mobile-oriented._
 
+> **Angular 2 is a re-written version of Angular1 and not an update.**
 
 | Angular1 | Angular2 |
 | :-- | :-- |
 | JavaScript | TypeScript<sup>[infoq.com](https://www.infoq.com/articles/Angular2-TypeScript-High-Level-Overview) [yakovfain.com](https://yakovfain.com/2016/02/19/angular-2-high-level-overview/)</sup> |
 | MVC framework | component-based framework |
 | <img src="https://image.slidesharecdn.com/angularforjavadevsunit2-151210115347/95/overview-of-the-angularjs-framework-13-638.jpg?cb=1449748603" width="500" height="300"> | <img src="https://yakovfain.files.wordpress.com/2016/02/ch1_angular2_workflow.png" width="500" height="300"> |
+| Angular1 was based on controllers whose scope is now over. | Nowadays, the controllers are replaced by components and Angular 2 is completely component based. |
 
 ##### Component-based UI
 
