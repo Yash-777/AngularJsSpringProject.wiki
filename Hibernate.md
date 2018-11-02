@@ -1,3 +1,21 @@
+Hibernate is java based ORM tool that provides framework for mapping application domain objects to the relational database tables and vice versa.
+
+Java Persistence API (JPA) provides specification for managing the relational data in applications.
+JPA specifications is defined with annotations in javax.persistence package. Using JPA annotation helps us in writing implementation independent code.
+
+> How to integrate Hibernate and Spring frameworks? <sup>[Questions](https://www.journaldev.com/3633/hibernate-interview-questions-and-answers)</sup>
+
+Spring is one of the most used Java EE Framework and Hibernate is the most popular ORM framework. That’s why Spring Hibernate combination is used a lot in enterprise applications. The best part with using Spring is that it provides out-of-box integration support for Hibernate with Spring ORM module. Following steps are required to integrate Spring and Hibernate frameworks together.
+
+ * Add hibernate-entitymanager, hibernate-core and spring-orm dependencies.
+ * Create Model classes and corresponding DAO implementations for database operations. Note that DAO classes will use SessionFactory that will be injected by Spring Bean configuration.
+ * If you are using Hibernate 3, you need to configure org.springframework.orm.hibernate3.LocalSessionFactoryBean or org.springframework.orm.hibernate3.annotation.AnnotationSessionFactoryBean in Spring Bean configuration file. For Hibernate 4, there is single class org.springframework.orm.hibernate4.LocalSessionFactoryBean that should be configured.
+> _**Note that we don’t need to use Hibernate Transaction Management, we can leave it to Spring declarative transaction management using **`@Transactional`** annotation.**_
+
+Spring ORM provided two helper classes – HibernateDaoSupport and HibernateTemplate. The reason to use them was to get the Session from Hibernate and get the benefit of Spring transaction management. 
+
+---
+
 Hibernate framework simplifies the development of java application to interact with the database. Hibernate is an open source, lightweight, ORM (Object Relational Mapping) tool.
 
 An ORM tool simplifies the data creation, data manipulation and data access. It is a programming technique that maps the object to the data stored in the database. (The ORM tool internally uses the JDBC API to interact with the database.)
