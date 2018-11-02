@@ -14,6 +14,14 @@ Spring is one of the most used Java EE Framework and Hibernate is the most popul
 
 Spring ORM provided two helper classes – HibernateDaoSupport and HibernateTemplate. The reason to use them was to get the Session from Hibernate and get the benefit of Spring transaction management. 
 
+
+Some of the **design patterns** used in Hibernate Framework are:
+
+ * Domain Model Pattern – An object model of the domain that incorporates both behavior and data.
+ * Data Mapper – A layer of Mappers that moves data between objects and a database while keeping them independent of each other and the mapper itself.
+ * Proxy Pattern for lazy loading
+ * Factory pattern in SessionFactory
+
 ---
 
 Hibernate framework simplifies the development of java application to interact with the database. Hibernate is an open source, lightweight, ORM (Object Relational Mapping) tool.
@@ -23,7 +31,7 @@ An ORM tool simplifies the data creation, data manipulation and data access. It 
 Advantages of Hibernate Framework:
 « Fast performance: The performance of hibernate framework is fast because cache is internally used in hibernate framework. There are two types of cache in hibernate framework first level cache and second level cache. First level cache is enabled bydefault.
 
-« Database Independent query: HQL (Hibernate Query Language) is the object-oriented version of SQL. It generates the database independent queries. So you don't need to write database specific queries. Before Hibernate, If database is changed for the project, we need to change the SQL query as well that leads to the maintenance problem.
+**Database Independent query**: HQL (Hibernate Query Language) is the object-oriented version of SQL. It generates the database independent queries. So you don't need to write database specific queries. Before Hibernate, If database is changed for the project, we need to change the SQL query as well that leads to the maintenance problem.
 
 The Dialect describes the SQL behaviour of the JDBC driver and database to which the application is connecting.
 
