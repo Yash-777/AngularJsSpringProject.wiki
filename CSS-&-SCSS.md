@@ -12,4 +12,12 @@ div#container > p {
 
 It will target all P element which are direct children of container div, not children of child div.
 
+> [`:has(), :parent` selector](https://remysharp.com/2010/10/11/css-parent-selector#)
 
+```css
+a:has(img) { background: none; }
+
+a img:parent { background: none; }
+```
+
+> Div Popup example [filter: blur(4px);](https://stackshare.io/stackups/mariadb-vs-stack-overflow)
